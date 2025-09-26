@@ -1,0 +1,19 @@
+#!/bin/bash
+
+file="clean_dialog.csv"
+total=$(tail -n +2 "$file" | wc -l)
+
+# empty output file each time we run
+> PonyToPercentage.txt
+
+for pony in "Twilight Sparkle" "Rarity" "Pinkie Pie" "Rainbow Dash" "Fluttershy"
+do
+    # count lines for cur pony
+    cur=$(grep -F ',"'"$pony"'",' "$file" | wc -l)
+
+    # compute percentage
+    pct=$(awk -v c=$cur -v t=$total 'BEGIN {printf "%.2f", 100*c/t}')
+
+    # append to results file
+    echo "$pony: $cur lines ($pct %)" >> PonyToPercentage.txt
+done
